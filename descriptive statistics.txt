@@ -1,0 +1,44 @@
+import pandas as pd
+import numpy as np
+
+data = {
+    'Name': ['Amit', 'Neha', 'Ravi', 'Priya', 'Karan', 'Sneha'],
+    'Age_Group': ['Young', 'Young', 'Adult', 'Adult', 'Senior', 'Senior'],
+    'Income': [25000, 27000, 50000, 52000, 30000, 32000]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+
+grouped = df.groupby('Age_Group')['Income']
+
+print("Mean")
+print(grouped.mean())
+
+print("\nMedian")
+print(grouped.median())
+
+print("\nMinimum")
+print(grouped.min())
+
+print("\nMaximum")
+print(grouped.max())
+
+print("\nStandard Deviation")
+print(grouped.std())
+
+
+income_list = df.groupby('Age_Group')['Income'].apply(list)
+print(income_list)
+
+
+
+df = pd.read_csv(r"C:\Users\ADMIN\Downloads\archive (5)\IRIS.csv")
+print(df.head())
+
+print(df.groupby('species').describe())
+
+print(df.groupby('species').mean())
+print(df.groupby('species').std())
+print(df.groupby('species').quantile([0.25, 0.5, 0.75]))
